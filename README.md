@@ -1,25 +1,13 @@
 # Endless Platformer
 
-Jump across generated platforms, collect coins and avoid enemies as the level scrolls.
-
-**HTML Canvas · JavaScript**
-
-## How it works
-
-The HTML entry contains the playable loop, menu, map selection and pause handling. It creates new platforms as the player advances and discards objects that leave the play area.
+Choose a map, collect coins and avoid enemies. The HTML page loads one game script. The earlier standalone prototype is preserved in Git history. Short jump and pickup effects are generated locally with Web Audio.
 
 ## Run locally
 
-Run this command from the project folder, then open [2DPlatformer_index.html](http://127.0.0.1:8080/2DPlatformer_index.html).
+Serve this folder with python -m http.server 8080 --bind 127.0.0.1 and open [the game](http://127.0.0.1:8080/2DPlatformer_index.html).
 
-```powershell
-python -m http.server 8080 --bind 127.0.0.1
-```
+Move with the arrow keys or A and D. Jump with Space, W or Up. On a touchscreen hold a direction and tap Jump. Escape pauses and resumes a run. Leaving the window pauses play and releases held directions.
 
-## What to check
+## Verify
 
-Select a map and start a run. Move with the arrow keys and jump with Space, W or Up. Switch tabs and return to check the pause behavior.
-
-## Scope and limitations
-
-Sound effects reference external URLs. Confirm audio attribution and distribution terms before hosting. The standalone JavaScript file is a separate implementation.
+Start a map, move right and release. Pause and resume twice. Check that returning to the menu hides movement controls. No remote audio files are required.
