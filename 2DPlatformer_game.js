@@ -258,8 +258,13 @@ function respawnFromStart() {
 }
 const touch = document.getElementById("touch");
 let audio;
+const effects = document.getElementById('effects');
+try { effects.checked = localStorage.getItem('platformer.effects') !== 'off'; } catch {}
+effects.addEventListener('change', () => {
+  try { localStorage.setItem('platformer.effects', effects.checked ? 'on' : 'off'); } catch {}
+});
 function beep(hz) {
-  if (!audio || audio.state !== "running") return;
+  if (!effects.checked || !audio || audio.state !== "running") return;
   const tone = audio.createOscillator();
   const gain = audio.createGain();
   tone.frequency.value = hz;
@@ -275,7 +280,7 @@ function focusGame() {
   canvas.focus({preventScroll:true});
 }
 function startGame() {
-  if (window.AudioContext && !audio) {
+  if (effects.checked && window.AudioContext && !audio) {
     try { audio = new AudioContext(); } catch { /* Silent play is supported. */ }
   }
   focusGame();

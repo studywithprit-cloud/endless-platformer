@@ -11,3 +11,7 @@ Move with the arrow keys or A and D. Jump with Space, W or Up. On a touchscreen 
 ## Verify
 
 Start a map, move right and release. Pause and resume twice. Check that returning to the menu hides movement controls. No remote audio files are required.
+
+## Preview notes
+
+Disable jump and pickup sounds in Settings for silent play. Your preference stays in this browser when storage is available. No system volume changes are needed.
